@@ -24,8 +24,34 @@ Android 12 on Apple Silicon with GPU acceleration, per-game keymapping and a 3 M
 - 📦 **Drag-and-drop APK install.** Aurora Store, F-Droid and AdAway come preinstalled.
 - 🔄 **Portrait and landscape** with a window that reshapes to fit.
 - 🎛️ **Hardware presets** for CPU, RAM, disk, resolution, DPI and frame rate, saved as your defaults.
-- 🤖 **Automation for AI tools.** An optional local MCP server, protected by a token, works with Claude Code and other MCP clients.
+- 🤖 **Built-in MCP server (25 tools).** AI tools such as Claude Code can see the screen, tap, type, manage apps and edit keymaps. Local only and token protected. [Details below](#control-it-with-ai-built-in-mcp-server).
 - 🔒 **No analytics and no ads.**
+
+## Control it with AI: built-in MCP server
+
+Indie Player Pro includes a local **Model Context Protocol (MCP)** server, so Claude Code or any MCP client can see the screen and control Android like a person would. Install an APK, open it, look at the screen, tap a button, fix a keymap.
+
+**25 tools**
+
+| Group | Tools |
+|---|---|
+| See | `screenshot`, `ui_elements`, `status`, `recents`, `wait` |
+| Touch | `tap`, `swipe`, `long_press`, `pinch` |
+| Type and keys | `type_text`, `press_key`, `key_down`, `key_up`, `hold_keys` (these go through your game keymap) |
+| Apps | `list_apps`, `launch_app`, `stop_app`, `install_apk` |
+| Screen | `rotate`, `set_orientation` |
+| Keymaps | `get_keymaps`, `set_keymap`, `add_binding`, `clear_keymap`, `switch_layout` |
+
+**Connect**
+
+1. Open **Settings → Automation** and switch on **Enable automation server**. It is off by default.
+2. Click **Copy Claude Code command** (or **Copy JSON config** for other clients) and run it. It looks like this:
+   ```sh
+   claude mcp add --transport http indie-player-pro http://127.0.0.1:19502/mcp --header "Authorization: Bearer <your token>"
+   ```
+3. Ask your AI to use the `indie-player-pro` tools, for example *"install this APK, open it and tell me what's on screen"*.
+
+**Safe by default:** it listens on `127.0.0.1` only, every request needs your access token, and requests from web pages are rejected. You can change the port or regenerate the token in Settings. Anyone with the token can control the emulator, so keep it private.
 
 ## Comparison
 

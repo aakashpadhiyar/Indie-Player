@@ -81,8 +81,9 @@
   .closed .ic{font-size:22px} .closed p{margin:0;color:#f3e3b5}
   footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
   footer .wrap{display:flex;flex-direction:column;gap:12px}
+  .grid.two{grid-template-columns:repeat(2,1fr);margin-top:18px}
   @media (max-width:900px){.hero .wrap,.dl{grid-template-columns:1fr}.grid,.steps{grid-template-columns:1fr 1fr}nav .links{display:none}}
-  @media (max-width:600px){.grid,.steps{grid-template-columns:1fr}.hero{padding-top:56px}}
+  @media (max-width:600px){.grid,.steps,.grid.two{grid-template-columns:1fr}.hero{padding-top:56px}}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -92,7 +93,7 @@
   <div class="wrap">
     <a class="brand" href="#"><img src="assets/icon.png" alt="">Indie Player Pro</a>
     <div class="links">
-      <a href="#features">Features</a><a href="#compare">Compare</a><a href="#download">Download</a><a href="#faq">FAQ</a>
+      <a href="#features">Features</a><a href="#mcp">MCP</a><a href="#compare">Compare</a><a href="#download">Download</a><a href="#faq">FAQ</a>
     </div>
   </div>
 </nav>
@@ -142,6 +143,36 @@
       <div class="step"><h3>Download the app</h3><p>A 3.1 MB DMG. Drag Indie Player Pro to Applications.</p></div>
       <div class="step"><h3>First launch sets up Android</h3><p>About 1 GB is downloaded (Indie OS from GitHub, the emulator from Google), verified and installed automatically.</p></div>
       <div class="step"><h3>Install and play</h3><p>Get games from Aurora Store or drag in an APK, then add a keymap for each one.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="mcp">
+  <div class="wrap">
+    <h2>Built-in MCP server: let AI play and test Android</h2>
+    <p class="sub">Indie Player Pro includes a local <b>Model Context Protocol (MCP)</b> server. Connect Claude Code or any MCP client and it can see the screen and control Android like a person would.</p>
+    <div class="grid">
+      <div class="card"><div class="ic">👁️</div><h3>See</h3><p><code>screenshot</code>, <code>ui_elements</code>, <code>status</code>, <code>recents</code>, <code>wait</code>. The AI reads the screen and the list of buttons on it.</p></div>
+      <div class="card"><div class="ic">👆</div><h3>Touch</h3><p><code>tap</code>, <code>swipe</code>, <code>long_press</code>, <code>pinch</code>, with multi-touch and exact coordinates, in portrait or landscape.</p></div>
+      <div class="card"><div class="ic">⌨️</div><h3>Type and keys</h3><p><code>type_text</code>, <code>press_key</code>, and <code>key_down</code> / <code>key_up</code> / <code>hold_keys</code>, which go through your game keymap.</p></div>
+      <div class="card"><div class="ic">📦</div><h3>Apps</h3><p><code>list_apps</code>, <code>launch_app</code>, <code>stop_app</code> and <code>install_apk</code>. Install a build, open it and check that it runs.</p></div>
+      <div class="card"><div class="ic">🔄</div><h3>Screen</h3><p><code>rotate</code> and <code>set_orientation</code> switch between portrait and landscape.</p></div>
+      <div class="card"><div class="ic">🎮</div><h3>Keymaps</h3><p><code>get_keymaps</code>, <code>set_keymap</code>, <code>add_binding</code>, <code>clear_keymap</code>, <code>switch_layout</code>. The AI can build and fix a game's controls.</p></div>
+    </div>
+    <div class="grid two">
+      <div class="card">
+        <h3>Connect in 3 steps</h3>
+        <p>1. Open <b>Settings → Automation</b> and switch on <b>Enable automation server</b>. It is off by default.</p>
+        <p>2. Click <b>Copy Claude Code command</b> (or <b>Copy JSON config</b> for other clients) and run it.</p>
+        <p>3. Ask your AI to use the <code>indie-player-pro</code> tools, for example <i>"install this APK, open it and tell me what's on screen"</i>.</p>
+        <code class="sum">claude mcp add --transport http indie-player-pro http://127.0.0.1:19502/mcp --header "Authorization: Bearer &lt;your token&gt;"</code>
+      </div>
+      <div class="card">
+        <h3>Safe by default</h3>
+        <p>It listens on <b>127.0.0.1 only</b>, so nothing on your network can reach it. Every request needs your <b>access token</b>, and requests from web pages are rejected.</p>
+        <p>You can change the port or regenerate the token at any time. Anyone with the token can control the emulator, so keep it private.</p>
+        <p class="note">25 tools in total. The token is shown only inside the app.</p>
+      </div>
     </div>
   </div>
 </section>
