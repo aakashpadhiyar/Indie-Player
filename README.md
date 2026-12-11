@@ -53,28 +53,6 @@ Indie Player Pro includes a local **Model Context Protocol (MCP)** server, so Cl
 
 **Safe by default:** it listens on `127.0.0.1` only, every request needs your access token, and requests from web pages are rejected. You can change the port or regenerate the token in Settings. Anyone with the token can control the emulator, so keep it private.
 
-## Comparison
-
-| | **Indie Player Pro** | BlueStacks Air | MuMu Player Pro |
-|---|---|---|---|
-| Price | **Free** | Free <sup>1</sup> | Paid subscription, 7-day free trial <sup>3</sup> |
-| Apple Silicon Macs | ✓ M1 or newer | ✓ M1 or newer <sup>2</sup> | ✓ Apple Silicon only <sup>4</sup> |
-| App download | **3.1 MB** + about 1 GB on first run | see their site | see their site |
-| Minimum RAM | 8 GB (tested) | 8 GB, 16 GB recommended <sup>2</sup> | see their site |
-| Android engine | Indie OS (our own Android 12) on the Android Emulator | their own | their own |
-| Keymapping | ✓ per game, multiple layouts, joystick, mouse-look, macros | ✓ | ✓ |
-| Google Play Store built in | ✕ (Aurora Store and F-Droid instead) | ✓ | ✓ |
-| Automation server for AI tools (MCP) | ✓ local, token protected | not advertised | not advertised |
-| Ads in the app | none | see their site | see their site |
-| Apple notarization | not yet (right-click → Open) | see their site | see their site |
-
-<sub>The other two columns come from the vendors' public pages, checked December 2026; we haven't benchmarked them. Sources:
-<sup>1</sup> [bluestacks.com/mac](https://www.bluestacks.com/mac) ·
-<sup>2</sup> [BlueStacks support](https://support.bluestacks.com/hc/en-us/articles/32272892398093-How-to-install-and-play-games-with-BlueStacks-Air-on-Mac) ·
-<sup>3</sup> [MuMu: free trial and membership](https://mumuglobal.com/mac/subscribe/20240319/40270_1144074.html) ·
-<sup>4</sup> [mumuglobal.com](https://mumuglobal.com).
-BlueStacks and MuMu Player are trademarks of their owners. Indie Player Pro isn't affiliated with them.</sub>
-
 ## Install
 
 1. Download **[IndiePlayerPro.dmg](https://github.com/aakashpadhiyar/Indie-Player/releases/latest/download/IndiePlayerPro.dmg)** (3.1 MB) and drag the app to **Applications**.
