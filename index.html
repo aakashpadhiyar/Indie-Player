@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indie Player Pro: Android games on your Mac</title>
+<meta name="description" content="Indie Player Pro is a free, lightweight Android player for Apple Silicon Macs: Android 12 with GPU acceleration, per-game keymapping and a 3 MB download.">
+<meta property="og:title" content="Indie Player Pro: Android games on your Mac">
+<meta property="og:description" content="Free, lightweight Android player for Apple Silicon Macs. 3 MB app, per-game keymapping, Android 12.">
+<meta property="og:image" content="https://aakashpadhiyar.github.io/Indie-Player/assets/icon.png">
+<link rel="icon" href="assets/icon.png">
+<style>
+  :root{
+    --bg:#0b0d14; --bg2:#121624; --card:#161b2c; --line:#262d45; --text:#e9ecf5; --muted:#9aa3bd;
+    --accent:#7c5cff; --accent2:#22d3ee; --ok:#34d399; --no:#f87171; --warn:#fbbf24; --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
+  a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;background:rgba(11,13,20,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;gap:24px;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--text)} .brand img{width:30px;height:30px;border-radius:8px}
+  nav .links{margin-left:auto;display:flex;gap:22px;font-size:15px} nav .links a{color:var(--muted)} nav .links a:hover{color:var(--text);text-decoration:none}
+  /* hero */
+  .hero{padding:88px 0 56px;background:radial-gradient(900px 420px at 15% -10%,rgba(124,92,255,.35),transparent 60%),radial-gradient(700px 380px at 95% 10%,rgba(34,211,238,.18),transparent 60%)}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+  .eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--accent2);background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.25);padding:4px 12px;border-radius:999px}
+  h1{font-size:clamp(38px,5vw,60px);line-height:1.05;margin:18px 0 16px;letter-spacing:-.02em}
+  h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:19px;color:var(--muted);max-width:560px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 16px}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:12px;font-weight:600;font-size:16px;border:1px solid var(--line);color:var(--text);background:var(--card)}
+  .btn:hover{text-decoration:none;border-color:#3a4366}
+  .btn.primary{background:linear-gradient(135deg,var(--accent),#5b3df5);border:0;box-shadow:0 10px 30px rgba(124,92,255,.35)}
+  .btn.primary:hover{filter:brightness(1.08)}
+  .meta{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--muted)} .meta b{color:var(--text);font-weight:600}
+  .window{border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.55);background:#000}
+  .window .bar{display:flex;gap:7px;padding:11px 14px;background:#1b2033}
+  .window .bar i{width:12px;height:12px;border-radius:50%;background:#ff5f57} .window .bar i:nth-child(2){background:#febc2e} .window .bar i:nth-child(3){background:#28c840}
+  .window img{display:block;width:100%;height:auto}
+  .hero .wrap>*,.dl>*,.grid>*,.steps>*{min-width:0} img{max-width:100%} h1{overflow-wrap:break-word}
+  .caption{font-size:13px;color:var(--muted);text-align:center;margin-top:10px}
+  /* sections */
+  section{padding:72px 0;border-top:1px solid var(--line)}
+  h2{font-size:34px;letter-spacing:-.01em;margin:0 0 10px} .sub{color:var(--muted);margin:0 0 36px;max-width:680px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .card .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:rgba(124,92,255,.15);margin-bottom:12px}
+  .card h3{margin:0 0 6px;font-size:18px} .card p{margin:0;color:var(--muted);font-size:15px}
+  kbd{font:12px/1 ui-monospace,Menlo,monospace;background:#0f1320;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:3px 6px;color:var(--text)}
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+  .step{position:relative;padding:22px 22px 22px 64px;background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius)}
+  .step::before{counter-increment:s;content:counter(s);position:absolute;left:20px;top:20px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+  .step h3{margin:0 0 4px;font-size:17px} .step p{margin:0;color:var(--muted);font-size:15px}
+  /* table */
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius)}
+  table{width:100%;border-collapse:collapse;min-width:720px;background:var(--card)}
+  th,td{padding:15px 18px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+  thead th{background:#1a2034;font-size:14px;color:var(--muted);font-weight:600}
+  thead th.us{color:var(--text);background:linear-gradient(180deg,rgba(124,92,255,.35),rgba(124,92,255,.12))}
+  td.us{background:rgba(124,92,255,.07)}
+  tbody th{font-weight:600;color:var(--text);width:22%}
+  tr:last-child td,tr:last-child th{border-bottom:0}
+  .y{color:var(--ok);font-weight:600} .n{color:var(--no);font-weight:600} .q{color:var(--muted)}
+  .note{font-size:13px;color:var(--muted);margin-top:14px}
+  /* download */
+  .dl{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
+  .sizes td,.sizes th{padding:10px 14px;font-size:14px} .sizes{min-width:0}
+  code.sum{display:block;word-break:break-all;font:12px/1.5 ui-monospace,Menlo,monospace;background:#0f1320;border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:#c7cde0}
+  ul.req{margin:0;padding-left:20px;color:var(--muted)} ul.req li{margin:6px 0} ul.req b{color:var(--text)}
+  /* faq */
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:600;list-style:none} summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";float:right;color:var(--muted);font-size:20px;line-height:1} details[open] summary::after{content:"–"}
+  details p{color:var(--muted);margin:10px 0 0}
+  .closed{display:flex;gap:14px;align-items:flex-start;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.35);border-radius:var(--radius);padding:18px 20px}
+  .closed .ic{font-size:22px} .closed p{margin:0;color:#f3e3b5}
+  footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;flex-direction:column;gap:12px}
+  @media (max-width:900px){.hero .wrap,.dl{grid-template-columns:1fr}.grid,.steps{grid-template-columns:1fr 1fr}nav .links{display:none}}
+  @media (max-width:600px){.grid,.steps{grid-template-columns:1fr}.hero{padding-top:56px}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="assets/icon.png" alt="">Indie Player Pro</a>
+    <div class="links">
+      <a href="#features">Features</a><a href="#compare">Compare</a><a href="#download">Download</a><a href="#faq">FAQ</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">● Version 0.1.0 · Apple Silicon</span>
+      <h1>Android games on your Mac, <span>light and free.</span></h1>
+      <p class="lead">Indie Player Pro runs Android 12 on Google's official Android Emulator with GPU acceleration, then adds keymapping for every game, trackpad gestures and an automation server for AI tools. The app is a 3 MB download.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/aakashpadhiyar/Indie-Player/releases/latest/download/IndiePlayerPro.dmg">⬇ Download for Mac</a>
+        <a class="btn" href="https://github.com/aakashpadhiyar/Indie-Player/releases/latest">Release notes</a>
+      </div>
+      <div class="meta"><span><b>Free</b>, no ads</span><span><b>3.1 MB</b> DMG</span><span><b>macOS 13+</b>, M1 or newer</span></div>
+    </div>
+    <div>
+      <div class="window"><div class="bar"><i></i><i></i><i></i></div><img src="assets/android-home.png" alt="Android 12 home screen running inside Indie Player Pro"></div>
+      <p class="caption">Android 12 home screen inside Indie Player Pro</p>
+    </div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <h2>Everything you need to play</h2>
+    <p class="sub">A small Mac app that controls Android for you: setup, controls, rotation and apps.</p>
+    <div class="grid">
+      <div class="card"><div class="ic">🎮</div><h3>Keymapping for every game</h3><p>Map keys to taps, a WASD joystick, swipes, mouse-look and macros. Each game keeps its own keymap, active only while that game is open. <kbd>F1</kbd> switches between layouts.</p></div>
+      <div class="card"><div class="ic">⚡</div><h3>Real GPU acceleration</h3><p>Android 12 runs on Google's official emulator with Apple's Hypervisor and host-GPU graphics, enough to run 3D games such as Free Fire.</p></div>
+      <div class="card"><div class="ic">🪶</div><h3>Lite mode</h3><p>Hides the system bars, speeds up animations and turns off Android apps you don't need, leaving more of the Mac for your game.</p></div>
+      <div class="card"><div class="ic">⌨️</div><h3>Keyboard, mouse and trackpad</h3><p>Type straight into Android and paste with <kbd>⌘</kbd><kbd>V</kbd>. Right-click goes back. Two-finger scroll, pinch and rotate all work.</p></div>
+      <div class="card"><div class="ic">📦</div><h3>Drag and drop APKs</h3><p>Drop an <code>.apk</code> on the window to install it. Aurora Store, F-Droid and AdAway are already installed.</p></div>
+      <div class="card"><div class="ic">🔄</div><h3>Portrait and landscape</h3><p>One click rotates the screen. The window reshapes to fit, so there are no black bars and taps land exactly where you click.</p></div>
+      <div class="card"><div class="ic">🎛️</div><h3>Your hardware, your call</h3><p>Choose CPU cores, RAM, disk, resolution, DPI and frame rate, or pick a preset. Your settings are saved as defaults.</p></div>
+      <div class="card"><div class="ic">🤖</div><h3>Automation for AI tools</h3><p>An optional local MCP server lets AI tools such as Claude Code take screenshots, tap, type, manage apps and edit keymaps. It's protected by a token.</p></div>
+      <div class="card"><div class="ic">🔒</div><h3>Private by design</h3><p>No analytics and no ads. Android downloads straight from Google and is checked against Google's published checksums. The starter apps come from f-droid.org over HTTPS.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Up and running in three steps</h2>
+    <p class="sub">The Mac app is tiny. Android downloads once, on first launch.</p>
+    <div class="steps">
+      <div class="step"><h3>Download the app</h3><p>A 3.1 MB DMG. Drag Indie Player Pro to Applications.</p></div>
+      <div class="step"><h3>First launch sets up Android</h3><p>About 1.1 GB is downloaded from Google, verified and installed automatically.</p></div>
+      <div class="step"><h3>Install and play</h3><p>Get games from Aurora Store or drag in an APK, then add a keymap for each one.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="wrap">
+    <h2>How it compares</h2>
+    <p class="sub">Indie Player Pro next to the two best-known Android players for Apple Silicon Macs. The other two columns come from their public websites; we haven't benchmarked them.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th></th><th class="us">Indie Player Pro</th><th>BlueStacks Air</th><th>MuMu Player Pro</th></tr></thead>
+        <tbody>
+          <tr><th>Price</th><td class="us"><span class="y">Free</span></td><td><span class="y">Free</span> <sup>1</sup></td><td>Paid subscription, 7-day free trial <sup>3</sup></td></tr>
+          <tr><th>Apple Silicon Macs</th><td class="us"><span class="y">✓</span> M1 or newer</td><td><span class="y">✓</span> M1 or newer <sup>2</sup></td><td><span class="y">✓</span> Apple Silicon only <sup>4</sup></td></tr>
+          <tr><th>App download</th><td class="us"><b>3.1 MB</b> app + 1.1 GB Android on first run</td><td class="q">See their site</td><td class="q">See their site</td></tr>
+          <tr><th>Minimum RAM</th><td class="us">8 GB (tested)</td><td>8 GB, 16 GB recommended <sup>2</sup></td><td class="q">See their site</td></tr>
+          <tr><th>Android engine</th><td class="us">Google's official Android Emulator (Android 12 AOSP)</td><td class="q">Their own</td><td class="q">Their own</td></tr>
+          <tr><th>Keymapping</th><td class="us"><span class="y">✓</span> Per game, multiple layouts (<kbd>F1</kbd>), joystick, mouse-look, macros</td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+          <tr><th>Google Play Store built in</th><td class="us"><span class="n">✕</span> Aurora Store and F-Droid instead</td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+          <tr><th>Automation server for AI tools (MCP)</th><td class="us"><span class="y">✓</span> Built in, local only, token protected</td><td class="q">Not advertised</td><td class="q">Not advertised</td></tr>
+          <tr><th>Ads in the app</th><td class="us"><span class="y">None</span></td><td class="q">See their site</td><td class="q">See their site</td></tr>
+          <tr><th>Apple notarization</th><td class="us"><span class="n">Not yet</span>: right-click → Open on first launch</td><td class="q">See their site</td><td class="q">See their site</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Checked December 2026. Products change, so check each vendor's site for current details. Sources:
+      <sup>1</sup> <a href="https://www.bluestacks.com/mac">bluestacks.com/mac</a> ·
+      <sup>2</sup> <a href="https://support.bluestacks.com/hc/en-us/articles/32272892398093-How-to-install-and-play-games-with-BlueStacks-Air-on-Mac">BlueStacks support</a> ·
+      <sup>3</sup> <a href="https://mumuglobal.com/mac/subscribe/20240319/40270_1144074.html">MuMu: free trial and membership</a> ·
+      <sup>4</sup> <a href="https://mumuglobal.com">mumuglobal.com</a>.
+      BlueStacks and MuMu Player are trademarks of their owners. Indie Player Pro isn't affiliated with them.</p>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <h2>Download</h2>
+    <p class="sub">Version 0.1.0 · released 11 December 2026.</p>
+    <div class="dl">
+      <div class="card">
+        <a class="btn primary" href="https://github.com/aakashpadhiyar/Indie-Player/releases/latest/download/IndiePlayerPro.dmg">⬇ IndiePlayerPro.dmg (3.1 MB)</a>
+        <p class="note" style="margin-top:18px">SHA-256</p>
+        <code class="sum">8a3adb7cf9112d0eaa7bca707706ecea9dc7d176844a74ed65b5d35507f457c4</code>
+        <p class="note">First launch downloads Android from Google:</p>
+        <div class="tablewrap"><table class="sizes">
+          <thead><tr><th>Component</th><th>Download</th><th>On disk</th></tr></thead>
+          <tbody>
+            <tr><td>Android Emulator</td><td>417 MB</td><td>1.2 GB</td></tr>
+            <tr><td>Android 12 system image</td><td>635 MB</td><td>4.2 GB</td></tr>
+            <tr><td>Platform tools (adb)</td><td>17 MB</td><td>38 MB</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Requirements</h3>
+        <ul class="req">
+          <li><b>Apple Silicon</b> Mac (M1 or newer). Intel isn't supported.</li>
+          <li><b>macOS 13</b> Ventura or later.</li>
+          <li><b>8 GB RAM</b> minimum; 16 GB for heavy 3D games.</li>
+          <li><b>About 6 GB</b> of free disk space.</li>
+        </ul>
+        <h3>First launch</h3>
+        <p style="color:var(--muted);margin:0">This build isn't notarized yet. <b style="color:var(--text)">Right-click the app → Open → Open</b> the first time, or use <i>System Settings → Privacy &amp; Security → Open Anyway</i>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>FAQ</h2>
+    <p class="sub">Quick answers.</p>
+    <details><summary>Is it really free?</summary><p>Yes. There are no ads, no subscription and no account.</p></details>
+    <details><summary>Why is the app only 3 MB?</summary><p>The DMG contains only the Mac app. Android, about 1.1 GB, downloads straight from Google the first time you start it, so you always get Google's official files.</p></details>
+    <details><summary>Does it have Google Play?</summary><p>No. Install apps with the preinstalled Aurora Store, which uses Play Store listings without a Google account, or from F-Droid, or by dragging in an APK. Apps that require a Google sign-in may not work.</p></details>
+    <details><summary>A game shows a black screen. What now?</summary><p>Restoring a quick-boot snapshot can break a game's graphics. Turn off <i>Settings → Quick boot</i> and restart Indie Player Pro.</p></details>
+    <details><summary>Some apps refuse to open.</summary><p>Some apps deliberately block emulators, and Indie Player Pro doesn't try to get around those checks.</p></details>
+    <details><summary>Does it work on Intel Macs?</summary><p>No. It needs Apple Silicon (M1 or newer).</p></details>
+    <details><summary>Where is the source code?</summary><p>It isn't published. Indie Player Pro is free to use, but its source is closed. This site and the GitHub releases only offer the compiled app.</p></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="closed"><div class="ic">🔒</div><p><b>Source code is not public.</b> Only the compiled app (<code>IndiePlayerPro.dmg</code>) is offered here. The repository holds this website and release downloads, nothing else.</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>Indie Player Pro © 2026 · Developed by <a href="https://aakashpadhiyar.github.io/">Aakashpadhiyar</a></div>
+    <div>Android, the Android Emulator and Android system images are © Google LLC and are downloaded from Google under the Android SDK License Agreement; they aren't bundled with Indie Player Pro. Android is a trademark of Google LLC. Default wallpaper photo by Daniel Leone on Unsplash.</div>
+  </div>
+</footer>
+
+</body>
+</html>
