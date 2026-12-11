@@ -18,7 +18,7 @@ Android 12 on Apple Silicon with GPU acceleration, per-game keymapping and a 3 M
 ## Features
 
 - 🎮 **Keymapping for every game.** Map keys to taps, a WASD joystick, swipes, mouse-look and macros. Each game keeps its own keymap, active only while that game is open, and **F1** switches between layouts.
-- ⚡ **GPU acceleration.** Android 12 runs on Google's official Android Emulator with Apple's Hypervisor and host-GPU graphics.
+- ⚡ **GPU acceleration.** Indie OS, our own build of Android 12, runs on the Android Emulator with Apple's Hypervisor and host-GPU graphics.
 - 🪶 **Lite mode** hides the system bars, speeds up animations and turns off Android apps you don't need.
 - ⌨️ **Keyboard, mouse and trackpad.** Type into Android, paste with ⌘V, right-click to go back, and use two-finger scroll, pinch and rotate.
 - 📦 **Drag-and-drop APK install.** Aurora Store, F-Droid and AdAway come preinstalled.
@@ -33,9 +33,9 @@ Android 12 on Apple Silicon with GPU acceleration, per-game keymapping and a 3 M
 |---|---|---|---|
 | Price | **Free** | Free <sup>1</sup> | Paid subscription, 7-day free trial <sup>3</sup> |
 | Apple Silicon Macs | ✓ M1 or newer | ✓ M1 or newer <sup>2</sup> | ✓ Apple Silicon only <sup>4</sup> |
-| App download | **3.1 MB** + 1.1 GB Android on first run | see their site | see their site |
+| App download | **3.1 MB** + about 1 GB on first run | see their site | see their site |
 | Minimum RAM | 8 GB (tested) | 8 GB, 16 GB recommended <sup>2</sup> | see their site |
-| Android engine | Google's official Android Emulator (Android 12 AOSP) | their own | their own |
+| Android engine | Indie OS (our own Android 12) on the Android Emulator | their own | their own |
 | Keymapping | ✓ per game, multiple layouts, joystick, mouse-look, macros | ✓ | ✓ |
 | Google Play Store built in | ✕ (Aurora Store and F-Droid instead) | ✓ | ✓ |
 | Automation server for AI tools (MCP) | ✓ local, token protected | not advertised | not advertised |
@@ -53,9 +53,9 @@ BlueStacks and MuMu Player are trademarks of their owners. Indie Player Pro isn'
 
 1. Download **[IndiePlayerPro.dmg](https://github.com/aakashpadhiyar/Indie-Player/releases/latest/download/IndiePlayerPro.dmg)** (3.1 MB) and drag the app to **Applications**.
 2. The build isn't notarized yet, so the first time, **right-click the app → Open → Open**.
-3. Click **Start**. The first launch downloads Android from Google (about 1.1 GB, checksum-verified) and boots it.
+3. Click **Start**. The first launch downloads Indie OS from this repository's releases and the emulator from Google (about 1 GB in total, verified) and boots it.
 
-**Requirements:** an Apple Silicon Mac (M1 or newer), macOS 13 or later, 8 GB RAM (16 GB for heavy 3D games) and about 6 GB of free disk space.
+**Requirements:** an Apple Silicon Mac (M1 or newer), macOS 13 or later, 8 GB RAM (16 GB for heavy 3D games) and about 10 GB of free disk space.
 
 **SHA-256** of `IndiePlayerPro.dmg` 0.1.0:
 `8a3adb7cf9112d0eaa7bca707706ecea9dc7d176844a74ed65b5d35507f457c4`
@@ -73,4 +73,4 @@ There's no source code here.
 
 Indie Player Pro © 2026 [Aakashpadhiyar](https://aakashpadhiyar.github.io/). Free to use; the source code is proprietary and not published.
 
-Android, the Android Emulator and Android system images are © Google LLC. They're downloaded from Google on your Mac under the Android SDK License Agreement and aren't bundled with this app. Android is a trademark of Google LLC. Default wallpaper photo by Daniel Leone on Unsplash.
+Indie OS is built from the Android Open Source Project (tag android-12.0.0_r34), © Google LLC and contributors, under the Apache License 2.0 and other open-source licenses: source.android.com. The Android Emulator and platform tools are © Google LLC and are downloaded from Google under the Android SDK License Agreement; they aren't bundled with Indie Player Pro. Android is a trademark of Google LLC. Default wallpaper photo by Daniel Leone on Unsplash.
