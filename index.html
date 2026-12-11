@@ -101,14 +101,14 @@
 <header class="hero">
   <div class="wrap">
     <div>
-      <span class="eyebrow">● Version 0.1.0 · Apple Silicon</span>
+      <span class="eyebrow">● Version 0.3.0 · Apple Silicon</span>
       <h1>Android games on your Mac, <span>light and free.</span></h1>
       <p class="lead">Indie Player Pro runs its own Android 12 (Indie OS) on the Android Emulator with GPU acceleration, then adds keymapping for every game, trackpad gestures and an automation server for AI tools. The app is a 3 MB download.</p>
       <div class="cta">
         <a class="btn primary" href="https://github.com/aakashpadhiyar/Indie-Player/releases/latest/download/IndiePlayerPro.dmg">⬇ Download for Mac</a>
         <a class="btn" href="https://github.com/aakashpadhiyar/Indie-Player/releases/latest">Release notes</a>
       </div>
-      <div class="meta"><span><b>Free</b>, no ads</span><span><b>3.1 MB</b> DMG</span><span><b>macOS 13+</b>, M1 or newer</span></div>
+      <div class="meta"><span><b>Free</b>, no ads</span><span><b>3.2 MB</b> DMG</span><span><b>macOS 13+</b>, M1 or newer</span></div>
     </div>
     <div>
       <div class="window"><div class="bar"><i></i><i></i><i></i></div><img src="assets/android-home.png" alt="Android 12 home screen running inside Indie Player Pro"></div>
@@ -122,14 +122,17 @@
     <h2>Everything you need to play</h2>
     <p class="sub">A small Mac app that controls Android for you: setup, controls, rotation and apps.</p>
     <div class="grid">
-      <div class="card"><div class="ic">🎮</div><h3>Keymapping for every game</h3><p>Map keys to taps, a WASD joystick, swipes, mouse-look and macros. Each game keeps its own keymap, active only while that game is open. <kbd>F1</kbd> switches between layouts.</p></div>
+      <div class="card"><div class="ic">🎮</div><h3>Keymapping for every game</h3><p>A visual Controls editor: drag tiles onto the game for taps, repeated taps, a WASD pad, aim and shoot, free look, MOBA skill pads, click-to-walk, zoom, scroll, swipes and macros. Bind keys, combos such as <kbd>Ctrl</kbd>+<kbd>1</kbd>, mouse buttons and the wheel. Each game keeps its own layouts; <kbd>F1</kbd> switches, and you can import and export them.</p></div>
       <div class="card"><div class="ic">⚡</div><h3>Real GPU acceleration</h3><p>Indie OS, our own build of Android 12, runs on the Android Emulator with Apple's Hypervisor and host-GPU graphics, enough to run 3D games such as Free Fire.</p></div>
-      <div class="card"><div class="ic">🪶</div><h3>Lite mode</h3><p>Hides the system bars, speeds up animations and turns off Android apps you don't need, leaving more of the Mac for your game.</p></div>
+      <div class="card"><div class="ic">🪶</div><h3>A home screen of just your apps</h3><p>No Android clutter: Indie Home shows the Play Store (if you add it), a System apps folder and your own apps. Open apps get tabs in the title bar, switch with <kbd>⌘</kbd><kbd>1</kbd>–<kbd>9</kbd>.</p></div>
       <div class="card"><div class="ic">⌨️</div><h3>Keyboard, mouse and trackpad</h3><p>Type straight into Android and paste with <kbd>⌘</kbd><kbd>V</kbd>. Right-click goes back. Two-finger scroll, pinch and rotate all work.</p></div>
       <div class="card"><div class="ic">📦</div><h3>Drag and drop APKs</h3><p>Drop an <code>.apk</code> on the window to install it. Aurora Store, F-Droid and AdAway are already installed.</p></div>
       <div class="card"><div class="ic">🔄</div><h3>Portrait and landscape</h3><p>One click rotates the screen. The window reshapes to fit, so there are no black bars and taps land exactly where you click.</p></div>
-      <div class="card"><div class="ic">🎛️</div><h3>Your hardware, your call</h3><p>Choose CPU cores, RAM, disk, resolution, DPI and frame rate, or pick a preset. Your settings are saved as defaults.</p></div>
+      <div class="card"><div class="ic">🚀</div><h3>Apps as Mac apps</h3><p>Every app you install gets its own icon in Applications. Open it and only that app appears; close it and the player quits. Android just runs quietly underneath.</p></div>
+      <div class="card"><div class="ic">🪶</div><h3>Indie OS 3, lean and quick</h3><p>Our own Android 12 with Indie Home built in and about 30 bundled apps and services removed. It boots in about 20 seconds.</p></div>
+      <div class="card"><div class="ic">🎛️</div><h3>Clear settings</h3><p>Performance, Display, Graphics, Game controls, Apps, Storage, Preferences, Automation and more, each on its own page. Pick a preset or set CPU, RAM, frame rate, resolution and DPI yourself.</p></div>
       <div class="card"><div class="ic">🤖</div><h3>Automation for AI tools</h3><p>An optional local MCP server lets AI tools such as Claude Code take screenshots, tap, type, manage apps and edit keymaps. It's protected by a token.</p></div>
+      <div class="card"><div class="ic">▶️</div><h3>Google Play, if you want it</h3><p>After Android starts you can add the real Google Play Store. The app fetches only what Play needs (about 185 MB kept) from Google onto your Mac; it is never uploaded or hosted by this project. Some apps that check device integrity may still refuse to run.</p></div>
       <div class="card"><div class="ic">🔒</div><h3>Private by design</h3><p>No analytics and no ads. Indie OS downloads from this project's GitHub releases, encrypted and signed, and is verified before it is installed. The emulator comes from Google and is checked against its published checksums. The starter apps come from f-droid.org over HTTPS.</p></div>
     </div>
   </div>
@@ -140,7 +143,7 @@
     <h2>Up and running in three steps</h2>
     <p class="sub">The Mac app is tiny. Android downloads once, on first launch.</p>
     <div class="steps">
-      <div class="step"><h3>Download the app</h3><p>A 3.1 MB DMG. Drag Indie Player Pro to Applications.</p></div>
+      <div class="step"><h3>Download the app</h3><p>A 3.2 MB DMG. Drag Indie Player Pro to Applications.</p></div>
       <div class="step"><h3>First launch sets up Android</h3><p>About 1 GB is downloaded (Indie OS from GitHub, the emulator from Google), verified and installed automatically.</p></div>
       <div class="step"><h3>Install and play</h3><p>Get games from Aurora Store or drag in an APK, then add a keymap for each one.</p></div>
     </div>
@@ -180,18 +183,18 @@
 <section id="download">
   <div class="wrap">
     <h2>Download</h2>
-    <p class="sub">Version 0.1.0 · released 11 December 2026.</p>
+    <p class="sub">Version 0.3.0 · released 12 December 2026.</p>
     <div class="dl">
       <div class="card">
-        <a class="btn primary" href="https://github.com/aakashpadhiyar/Indie-Player/releases/latest/download/IndiePlayerPro.dmg">⬇ IndiePlayerPro.dmg (3.1 MB)</a>
+        <a class="btn primary" href="https://github.com/aakashpadhiyar/Indie-Player/releases/latest/download/IndiePlayerPro.dmg">⬇ IndiePlayerPro.dmg (3.2 MB)</a>
         <p class="note" style="margin-top:18px">SHA-256</p>
-        <code class="sum">1d8ca3ac36560873720cba210139a696307fefecf156432a60ab41412d00de57</code>
+        <code class="sum">98321d237deba310adb1e70fe52b01f91f29fcaf726cd2aca72df47826491417</code>
         <p class="note">First launch downloads (about 1 GB; about 2.6 GB on disk after the first boot):</p>
         <div class="tablewrap"><table class="sizes">
           <thead><tr><th>Component</th><th>Download</th><th>On disk</th></tr></thead>
           <tbody>
             <tr><td>Android Emulator (from Google)</td><td>417 MB</td><td>0.7 GB</td></tr>
-            <tr><td>Indie OS, our Android 12 (from GitHub)</td><td>445 MB</td><td>1.1 GB</td></tr>
+            <tr><td>Indie OS 3, our Android 12 (from GitHub)</td><td>433 MB</td><td>1.1 GB</td></tr>
             <tr><td>Starter apps (F-Droid)</td><td>136 MB</td><td>153 MB</td></tr>
             <tr><td>Platform tools (adb)</td><td>17 MB</td><td>38 MB</td></tr>
           </tbody>

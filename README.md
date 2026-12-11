@@ -5,7 +5,7 @@
 Android 12 on Apple Silicon with GPU acceleration, per-game keymapping and a 3 MB download.</p>
 
 <p align="center">
-  <a href="https://github.com/aakashpadhiyar/Indie-Player/releases/latest/download/IndiePlayerPro.dmg"><b>⬇ Download for Mac (3.1 MB)</b></a> ·
+  <a href="https://github.com/aakashpadhiyar/Indie-Player/releases/latest/download/IndiePlayerPro.dmg"><b>⬇ Download for Mac (3.2 MB)</b></a> ·
   <a href="https://aakashpadhiyar.github.io/Indie-Player">Website</a> ·
   <a href="https://github.com/aakashpadhiyar/Indie-Player/releases/latest">Release notes</a>
 </p>
@@ -17,9 +17,13 @@ Android 12 on Apple Silicon with GPU acceleration, per-game keymapping and a 3 M
 
 ## Features
 
-- 🎮 **Keymapping for every game.** Map keys to taps, a WASD joystick, swipes, mouse-look and macros. Each game keeps its own keymap, active only while that game is open, and **F1** switches between layouts.
+- 🎮 **A visual Controls editor.** Drag tiles onto the game: tap, repeated tap, WASD pad, aim and shoot, free look, MOBA skill pad, click-to-walk, zoom, scroll, swipe and macro. Bind keys, combos like Ctrl+1, mouse buttons and the wheel. Each game keeps its own layouts (**F1** switches); import and export them as files.
 - ⚡ **GPU acceleration.** Indie OS, our own build of Android 12, runs on the Android Emulator with Apple's Hypervisor and host-GPU graphics.
-- 🪶 **Lite mode** hides the system bars, speeds up animations and turns off Android apps you don't need.
+- 🏠 **A home screen of just your apps.** Indie Home shows the Play Store (if added), a System apps folder and your apps. Open apps get tabs in the title bar (**⌘1–9** to switch).
+- 🚀 **Apps as Mac apps.** Every app you install gets its own icon in Applications. Open it and only that app appears; close it and the player quits.
+- 🪶 **Indie OS 3.** Our own lean Android 12 by Aakash Padhiyar, with Indie Home built in and about 30 bundled apps removed. It boots in about 20 seconds.
+- ▶️ **Google Play, optional.** Add the real Play Store after Android starts; the app fetches only what it needs from Google onto your Mac (about 185 MB kept). Nothing of Google's is hosted here.
+- ⚙️ **Settings in clear pages**: Performance, Display, Graphics, Game controls, Apps & Google Play, Storage, Preferences, Automation, Advanced, About.
 - ⌨️ **Keyboard, mouse and trackpad.** Type into Android, paste with ⌘V, right-click to go back, and use two-finger scroll, pinch and rotate.
 - 📦 **Drag-and-drop APK install.** Aurora Store, F-Droid and AdAway come preinstalled.
 - 🔄 **Portrait and landscape** with a window that reshapes to fit.
@@ -55,7 +59,7 @@ Indie Player Pro includes a local **Model Context Protocol (MCP)** server, so Cl
 
 ## Install
 
-1. Download **[IndiePlayerPro.dmg](https://github.com/aakashpadhiyar/Indie-Player/releases/latest/download/IndiePlayerPro.dmg)** (3.1 MB) and drag the app to **Applications**.
+1. Download **[IndiePlayerPro.dmg](https://github.com/aakashpadhiyar/Indie-Player/releases/latest/download/IndiePlayerPro.dmg)** (3.2 MB) and drag the app to **Applications**.
 2. The build isn't notarized yet, so the first time, **right-click the app → Open → Open**.
 3. Click **Start**. The first launch downloads Indie OS from this repository's releases and the emulator from Google (about 1 GB in total, verified) and boots it.
 
